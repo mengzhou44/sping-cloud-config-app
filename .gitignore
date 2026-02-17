@@ -1,0 +1,3 @@
+# Local config with secrets (copy from application-local.example.yml)
+config-server/application-local.yml
+config-server/application-local.yaml

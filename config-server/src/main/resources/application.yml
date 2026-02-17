@@ -1,0 +1,21 @@
+server:
+  port: 8888
+
+# Optional: load credentials from ./application-local.yml (git-ignored). Copy from application-local.example.yml.
+spring:
+  config:
+    import: optional:file:./application-local.yml
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          # Set to your Git config repo (e.g. https://github.com/your-org/your-config-repo.git)
+          uri: ${GIT_CONFIG_URI:https://github.com/your-org/your-config-repo.git}
+          default-label: main
+          # For private repos, set GIT_USERNAME and GIT_PASSWORD (or GIT_PASSWORD=token) in the environment
+          username: ${GIT_USERNAME:}
+          password: ${GIT_PASSWORD:}
+          # Optional: clone timeout in seconds
+          timeout: 10
