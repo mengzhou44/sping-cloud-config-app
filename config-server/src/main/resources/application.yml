@@ -1,10 +1,11 @@
 server:
   port: 8888
 
-# Optional: load credentials from ./application-local.yml (git-ignored). Copy from application-local.example.yml.
+# Optional: load credentials from application-local.yml (git-ignored). Copy from application-local.example.yml.
+# Tries ./application-local.yml when run from config-server dir, or ./application/config-server/ when run from project root.
 spring:
   config:
-    import: optional:file:./application-local.yml
+    import: optional:file:./application-local.yml,optional:file:./application/config-server/application-local.yml
   application:
     name: config-server
   cloud:
@@ -12,8 +13,10 @@ spring:
       server:
         git:
           # Set to your Git config repo (e.g. https://github.com/your-org/your-config-repo.git)
-          uri: ${GIT_CONFIG_URI:https://github.com/your-org/your-config-repo.git}
+          uri: https://github.com/mengzhou44/sping-cloud-config-repo.git
           default-label: main
+          # Each service has its own folder: service-a/, service-b/
+          search-paths: '{application}'
           # For private repos, set GIT_USERNAME and GIT_PASSWORD (or GIT_PASSWORD=token) in the environment
           username: ${GIT_USERNAME:}
           password: ${GIT_PASSWORD:}

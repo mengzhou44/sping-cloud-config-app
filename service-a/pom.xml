@@ -10,9 +10,9 @@
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <artifactId>config-client</artifactId>
-    <name>config-client</name>
-    <description>Spring Cloud Config Client</description>
+    <artifactId>service-a</artifactId>
+    <name>service-a</name>
+    <description>Service A - config client</description>
 
     <dependencies>
         <dependency>

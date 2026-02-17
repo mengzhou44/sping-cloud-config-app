@@ -1,8 +1,10 @@
 spring:
   application:
-    name: my-client
+    name: service-a
   config:
     import: optional:configserver:http://localhost:8888
+  profiles:
+    active: dev
 
 server:
   port: 8080
